@@ -2,6 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import TextWithImage from '../components/TextWithImage.astro';
 import PageHero from '../components/PageHero.astro';
+import imgHolisticApproach from '../assets/holistic-approach.png';
+import imgClinicAtmosphere from '../assets/clinic-atmosphere.png';
 
 const services = [
   {
@@ -49,7 +51,7 @@ const services = [
 
   <!-- Content Section 1 -->
   <TextWithImage 
-    imageSrc="/images/holistic-approach.png" 
+    imageSrc={imgHolisticApproach} 
     imageAlt="Skræddersyede meditationer for terapeuter" 
     imagePosition="left"
     title="Designet til dine klienters behov"
@@ -66,7 +68,7 @@ const services = [
 
   <!-- Content Section 2 -->
   <TextWithImage 
-    imageSrc="/images/clinic-atmosphere.png" 
+    imageSrc={imgClinicAtmosphere} 
     imageAlt="Klinik atmosfære og høj lydkvalitet" 
     imagePosition="right"
     title="Høj kvalitet og fleksibilitet"

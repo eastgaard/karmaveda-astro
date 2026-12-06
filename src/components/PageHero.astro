@@ -7,7 +7,7 @@ interface Props {
   as?: 'section' | 'header';
 }
 
-const { isLarge = false, isCompact = false, theme = 'earth', as: Tag = 'section' } = Astro.props;
+const { isLarge = false, isCompact = false, theme = 'earth', as: Tag = 'section' } = Astro.props as Props;
 const paddingClasses = isLarge ? "pt-32 pb-32 lg:pt-48 lg:pb-48" : isCompact ? "pt-24 pb-12 lg:pt-28 lg:pb-16" : "pt-32 pb-24";
 
 const themeClasses = theme === 'green' 

@@ -51,6 +51,8 @@ const { page } = Astro.props;
                   <Image 
                     src={post.data.image} 
                     alt={post.data.title} 
+                    widths={[400, 800]}
+                    sizes="(max-width: 768px) 100vw, 400px"
                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
                   />
                 </div>

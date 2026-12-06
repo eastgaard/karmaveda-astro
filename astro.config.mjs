@@ -87,6 +87,6 @@ export default defineConfig({
 
   adapter: cloudflare({
     prerenderEnvironment: 'node',
-    imageService: process.env.NODE_ENV === 'production' ? 'compile' : 'passthrough'
+    imageService: 'custom'
   })
 });
