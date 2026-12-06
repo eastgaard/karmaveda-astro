@@ -183,5 +183,43 @@ const graph = buildPageSchemaGraph({
       <slot />
     </main>
     <Footer />
+    <script>
+      function decodeCfHex(hex: string): string {
+        if (hex.length < 2 || hex.length % 2 !== 0) return '';
+        const key = parseInt(hex.slice(0, 2), 16);
+        if (Number.isNaN(key)) return '';
+        const bytes = new Uint8Array((hex.length - 2) / 2);
+        for (let i = 2, j = 0; i < hex.length; i += 2, j += 1) {
+          const byte = parseInt(hex.slice(i, i + 2), 16);
+          if (Number.isNaN(byte)) return '';
+          bytes[j] = byte ^ key;
+        }
+        return new TextDecoder().decode(bytes);
+      }
+
+      function decodeCloudflareEmails(): void {
+        document
+          .querySelectorAll<HTMLAnchorElement>('a[href*="/cdn-cgi/l/email-protection#"]')
+          .forEach((a) => {
+            const href = a.getAttribute('href') ?? '';
+            const hashIdx = href.indexOf('#');
+            if (hashIdx === -1) return;
+            const decoded = decodeCfHex(href.slice(hashIdx + 1));
+            if (decoded) {
+              a.setAttribute('href', `mailto:${decoded}`);
+            }
+          });
+
+        document.querySelectorAll<HTMLElement>('[data-cfemail]').forEach((el) => {
+          const hex = el.getAttribute('data-cfemail') ?? '';
+          const decoded = decodeCfHex(hex);
+          if (decoded) {
+            el.replaceWith(document.createTextNode(decoded));
+          }
+        });
+      }
+
+      document.addEventListener('astro:page-load', decodeCloudflareEmails);
+    </script>
   </body>
 </html>
