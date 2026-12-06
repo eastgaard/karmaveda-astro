@@ -84,7 +84,7 @@ const navItems = [
       {navItems.map((item) => (
         item.children ? (
           <div class="pl-3">
-            <div class="px-3 py-2 text-base font-medium text-kv-text opacity-70 border-b border-kv-earth-100">{item.label}</div>
+            <div class="px-3 py-2 text-base font-medium text-kv-green-800 border-b border-kv-earth-100">{item.label}</div>
             <div class="pl-4 py-2 space-y-1">
               {item.children.map(child => (
                 <a href={child.href} class="block px-3 py-2 text-sm font-medium text-kv-text hover:text-kv-green-500 hover:bg-kv-earth-50 rounded-md transition-colors">{child.label}</a>

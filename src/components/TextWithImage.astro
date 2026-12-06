@@ -38,7 +38,7 @@ const bgClass = bgClasses[bgColor];
 // Text color adjustments based on background
 const textClasses = bgColor === 'green-900' 
   ? 'text-kv-earth-100' 
-  : 'text-kv-text/80';
+  : 'text-kv-text/90';
 
 const titleClasses = bgColor === 'green-900'
   ? 'text-white'
@@ -88,7 +88,7 @@ const subtitleClasses = bgColor === 'green-900'
         <h2 class={`text-3xl md:text-4xl font-serif mb-6 leading-tight ${titleClasses}`}>
           {title}
         </h2>
-        <div class={`text-lg font-light leading-relaxed space-y-6 ${textClasses}`}>
+        <div class={`text-lg leading-relaxed space-y-6 ${textClasses}`}>
           <slot />
         </div>
         

@@ -48,7 +48,7 @@ const { posts, categoryName } = Astro.props;
       <h1 class="text-4xl md:text-5xl lg:text-6xl font-serif text-[#606c38] mb-6 leading-tight font-bold">
         {categoryName}
       </h1>
-      <p class="text-xl text-[#606c38]/80 font-light leading-relaxed max-w-2xl mx-auto">
+      <p class="text-xl text-kv-green-800 leading-relaxed max-w-2xl mx-auto">
         Udforsk mine seneste artikler og indsigter inden for <strong>{categoryName}</strong>.
       </p>
     </div>
@@ -78,7 +78,7 @@ const { posts, categoryName } = Astro.props;
               </a>
             )}
             <div class="p-8 flex flex-col flex-grow">
-              <time datetime={post.data.publishDate.toISOString()} class="text-xs text-[#606c38]/70 font-medium uppercase tracking-wider mb-2 block">
+              <time datetime={post.data.publishDate.toISOString()} class="text-xs text-kv-green-700 font-medium uppercase tracking-wider mb-2 block">
                 {post.data.publishDate.toLocaleDateString('da-DK', { day: 'numeric', month: 'short', year: 'numeric' })}
               </time>
               <h2 class="text-2xl font-serif text-[#606c38] mb-4 group-hover:text-[#dda15e] transition-colors">
@@ -87,7 +87,7 @@ const { posts, categoryName } = Astro.props;
                 </a>
               </h2>
               {post.data.description && (
-                <p class="text-[#606c38]/70 font-light leading-relaxed mb-6 line-clamp-3">
+                <p class="text-kv-text/90 leading-relaxed mb-6 line-clamp-3">
                   {post.data.description}
                 </p>
               )}
