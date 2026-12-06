@@ -19,3 +19,4 @@
 /blog/.md /blog.md 301
 /blog/:slug/.md /blog/:slug.md 301
 /kategori/:slug/.md /kategori/:slug.md 301
+/sitemap.xml /sitemap-index.xml 301
